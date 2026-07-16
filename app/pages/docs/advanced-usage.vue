@@ -61,7 +61,7 @@ function resetView() {
 
 const refCode = `<script setup lang="ts">
 import { ref } from 'vue'
-import { Map } from '~~/registry/map'
+import { Map } from '@/components/ui/map'
 
 const mapRef = ref<{ getMap: () => any } | null>(null)
 
@@ -81,7 +81,7 @@ function handleFlyTo() {
 </template>`;
 
 const useMapCode = `<script setup lang="ts">
-import { Map, useMap } from '~~/registry/map'
+import { Map, useMap } from '@/components/ui/map'
 import { watchEffect } from 'vue'
 
 // For child components inside Map, use the useMap composable
@@ -109,8 +109,8 @@ function MapEventListener() {
 
 const customControlsCode = `<script setup lang="ts">
 import { ref } from 'vue'
-import { Map, MapControls } from '~~/registry/map'
-import { Button } from '~/components/ui/button'
+import { Map, MapControls } from '@/components/ui/map'
+import { Button } from '@/components/ui/button'
 
 const mapRef = ref<{ getMap: () => any } | null>(null)
 

@@ -4,17 +4,18 @@ import { Map, DeckGLOverlay } from "~~/registry/map";
 import { Card, CardContent } from "~/components/ui/card";
 import { MVTLayer } from "@deck.gl/geo-layers";
 
-// Example using Mapbox Vector Tiles
-// In production, use your own MVT endpoint or Mapbox token
-const tileUrl =
-  "https://api.mapbox.com/v4/mapbox.mapbox-streets-v8/{z}/{x}/{y}.vector.pbf";
+// Public, token-free vector tiles from OpenFreeMap (OpenStreetMap data).
+// This is a TileJSON endpoint (MVTLayer resolves the {z}/{x}/{y} template from
+// it), so it stays valid as OpenFreeMap rotates planet builds. Swap in your own
+// MVT endpoint or a Mapbox URL + token in production.
+const tileUrl = "https://tiles.openfreemap.org/planet";
 
 const layerProps = ref({
   minZoom: 0,
   maxZoom: 14,
   lineWidth: 1,
-  getLineColor: [100, 100, 100] as [number, number, number],
-  getFillColor: [200, 200, 200] as [number, number, number],
+  getLineColor: [120, 170, 255] as [number, number, number],
+  getFillColor: [60, 90, 160, 80] as [number, number, number, number],
 });
 
 const layers = computed(() => [
@@ -40,8 +41,9 @@ const layers = computed(() => [
     <Card class="shrink-0">
       <CardContent class="p-3">
         <p class="text-xs text-muted-foreground">
-          MVTLayer renders Mapbox Vector Tiles. Requires a Mapbox access token
-          or your own MVT server in production.
+          MVTLayer renders vector tiles (OpenStreetMap data via OpenFreeMap
+          here). Point it at any MVT endpoint — or a Mapbox URL with your access
+          token — in production.
         </p>
       </CardContent>
     </Card>

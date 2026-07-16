@@ -5,6 +5,7 @@ import DocsCode from "~/components/docs/DocsCode.vue";
 import DocsNote from "~/components/docs/DocsNote.vue";
 import DocsLink from "~/components/docs/DocsLink.vue";
 import ExamplePreview from "~/components/docs/ExamplePreview.vue";
+import PackageManagerTabs from "~/components/docs/PackageManagerTabs.vue";
 import DeckGLScatterplotExample from "~/components/docs/examples/DeckGLScatterplotExample.vue";
 import DeckGLArcExample from "~/components/docs/examples/DeckGLArcExample.vue";
 import DeckGLHeatmapExample from "~/components/docs/examples/DeckGLHeatmapExample.vue";
@@ -31,8 +32,17 @@ useSeoMeta({
   description: "High-performance WebGL visualization with deck.gl layers.",
 });
 
+const deckGlPackages =
+  "deck.gl @deck.gl/mapbox @deck.gl/layers @deck.gl/aggregation-layers @deck.gl/geo-layers";
+const deckGlInstallCommands = {
+  npm: `npm install ${deckGlPackages}`,
+  yarn: `yarn add ${deckGlPackages}`,
+  pnpm: `pnpm add ${deckGlPackages}`,
+  bun: `bun add ${deckGlPackages}`,
+};
+
 const basicCode = `<script setup lang="ts">
-import { Map, DeckGLOverlay } from '@@/registry/map'
+import { Map, DeckGLOverlay } from '@/components/ui/map'
 import { ScatterplotLayer } from '@deck.gl/layers'
 
 const data = [
@@ -101,9 +111,7 @@ const layers = [
         deck.gl packages are required for these examples. Install them alongside
         mapcn-vue:
       </p>
-      <pre
-        class="mt-4 p-4 bg-muted rounded-lg overflow-x-auto"
-      ><code>bun add deck.gl @deck.gl/mapbox @deck.gl/layers @deck.gl/aggregation-layers @deck.gl/geo-layers</code></pre>
+      <PackageManagerTabs :commands="deckGlInstallCommands" class="mt-4" />
       <DocsNote class="mt-4">
         deck.gl adds approximately 500KB to your bundle. Consider dynamic
         imports for production if only using specific layer types.

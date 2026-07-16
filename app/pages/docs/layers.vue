@@ -16,7 +16,7 @@ useSeoMeta({
 });
 
 const geoJsonCode = `<script setup lang="ts">
-import { Map, MapGeoJson } from '@@/registry/map'
+import { Map, MapGeoJson } from '@/components/ui/map'
 
 const data = {
   type: 'FeatureCollection',
@@ -47,7 +47,7 @@ const data = {
 </template>`;
 
 const imageOverlayCode = `<script setup lang="ts">
-import { Map, MapImageOverlay } from '@@/registry/map'
+import { Map, MapImageOverlay } from '@/components/ui/map'
 
 // Radar weather image over the northeastern US
 // Corners: [top-left, top-right, bottom-right, bottom-left]

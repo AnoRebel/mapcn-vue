@@ -1,17 +1,31 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import { Copy, Check, ArrowRight } from "lucide-vue-next";
 import { Button } from "~/components/ui/button";
 
 const config = useRuntimeConfig();
 const siteUrl = config.public.siteUrl;
 
-const installCommand = `npx shadcn-vue@latest add ${siteUrl}/maps/map.json`;
+// Same package managers as the installation page, so the two views match.
+const packageManagers = [
+  { name: "npm", command: `npx shadcn-vue@latest add ${siteUrl}/maps/map.json` },
+  { name: "yarn", command: `npx shadcn-vue@latest add ${siteUrl}/maps/map.json` },
+  { name: "pnpm", command: `pnpm dlx shadcn-vue@latest add ${siteUrl}/maps/map.json` },
+  { name: "bun", command: `bunx --bun shadcn-vue@latest add ${siteUrl}/maps/map.json` },
+] as const;
+
+const activePm = ref<(typeof packageManagers)[number]["name"]>("npm");
+
+const installCommand = computed(
+  () =>
+    packageManagers.find((pm) => pm.name === activePm.value)?.command ??
+    packageManagers[0].command,
+);
 
 const copied = ref(false);
 
 function copy() {
-  navigator.clipboard.writeText(installCommand);
+  navigator.clipboard.writeText(installCommand.value);
   copied.value = true;
   setTimeout(() => (copied.value = false), 2000);
 }
@@ -22,8 +36,9 @@ function copy() {
     <div class="absolute inset-x-0 -inset-y-32 -z-10 overflow-hidden">
       <div
         class="absolute inset-0 opacity-[0.3] dark:opacity-[0.15]"
-        style="{
-          backgroundImage: 'radial-gradient(circle, currentColor 1px, transparent 1px)',
+        :style="{
+          backgroundImage:
+            'radial-gradient(circle, currentColor 1px, transparent 1px)',
           backgroundSize: '24px 24px',
         }"
       />
@@ -55,12 +70,28 @@ function copy() {
         <div
           class="bg-card border border-border rounded-lg shadow-xs overflow-hidden"
         >
+          <!-- Package manager tabs -->
           <div
-            class="flex items-center gap-1.5 px-3 py-2 border-b border-border/50"
+            class="flex items-center border-b border-border/50 px-1.5 overflow-x-auto"
           >
-            <span class="size-2 rounded-full bg-foreground/20" />
-            <span class="size-2 rounded-full bg-foreground/20" />
-            <span class="size-2 rounded-full bg-foreground/20" />
+            <button
+              v-for="pm in packageManagers"
+              :key="pm.name"
+              type="button"
+              class="relative px-3 py-2 text-xs font-medium font-mono transition-colors shrink-0"
+              :class="
+                activePm === pm.name
+                  ? 'text-foreground'
+                  : 'text-muted-foreground hover:text-foreground'
+              "
+              @click="activePm = pm.name"
+            >
+              {{ pm.name }}
+              <span
+                v-if="activePm === pm.name"
+                class="absolute inset-x-1.5 bottom-0 h-px bg-primary"
+              />
+            </button>
           </div>
 
           <div class="flex items-center gap-3 px-4 py-3 font-mono text-sm">
@@ -69,7 +100,9 @@ function copy() {
               {{ installCommand }}
             </code>
             <button
-              class="text-muted-foreground hover:text-foreground transition-colors"
+              type="button"
+              aria-label="Copy install command"
+              class="text-muted-foreground hover:text-foreground transition-colors shrink-0"
               @click="copy"
             >
               <Check v-if="copied" class="size-4 text-emerald-500" />

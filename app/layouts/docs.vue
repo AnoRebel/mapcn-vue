@@ -6,7 +6,7 @@ import { TooltipProvider } from "~/components/ui/tooltip";
 <template>
   <TooltipProvider>
     <SidebarProvider>
-      <div class="flex min-h-screen flex-col">
+      <div class="flex min-h-screen w-full min-w-0 max-w-full flex-col overflow-x-clip">
         <AppHeader
           class="sticky top-0 z-50 bg-background/95 border-b backdrop-blur supports-backdrop-filter:bg-background/60"
         >
@@ -14,9 +14,9 @@ import { TooltipProvider } from "~/components/ui/tooltip";
             <MobileSidebarTrigger />
           </template>
         </AppHeader>
-        <div class="flex flex-1">
+        <div class="flex flex-1 w-full min-w-0">
           <DocsSidebar />
-          <main class="flex-1 min-w-0">
+          <main class="flex-1 min-w-0 max-w-full">
             <slot />
           </main>
         </div>

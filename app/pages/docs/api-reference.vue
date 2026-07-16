@@ -632,7 +632,7 @@ const useMapImageOverlayCode = `const { isSetup, sourceId, layerId } = useMapIma
 const useMarkerContextCode = `// Inside a MapMarker child component:
 const { marker, map, isReady } = useMarkerContext()`;
 
-const starfieldCode = `import { MapStarfieldLayer } from '@@/registry/map'
+const starfieldCode = `import { MapStarfieldLayer } from '@/components/ui/map'
 
 // Add to map after style loads:
 map.addLayer(

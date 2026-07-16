@@ -4,7 +4,7 @@ import { Map, DeckGLOverlay } from "~~/registry/map";
 import { Card, CardContent } from "~/components/ui/card";
 import { TileLayer } from "@deck.gl/geo-layers";
 
-const opacity = ref(0.8);
+const opacity = ref(1);
 const _showLabels = ref(true);
 
 // Example using satellite tiles
@@ -70,7 +70,7 @@ const _exampleCode = `<TileLayer
 
     <!-- Map -->
     <div class="flex-1 min-h-[200px] w-full rounded-lg overflow-hidden border">
-      <Map :center="[0, 0]" :zoom="2" class="h-full">
+      <Map :center="[8, 30]" :zoom="3" class="h-full">
         <DeckGLOverlay :layers="layers" :interleaved="true" />
       </Map>
     </div>
