@@ -24,3 +24,15 @@ logs
 
 # TypeScript
 *.tsbuildinfo
+
+# QA harness output (screenshots + reports)
+qa/output/
+
+# AI
+CLAUDE.md
+AGENTS.md
+.claude/
+.opencode/
+.serena/
+.mcp.json
+openspec/

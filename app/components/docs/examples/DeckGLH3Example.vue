@@ -1,21 +1,20 @@
 <script setup lang="ts">
 import { ref, computed, markRaw } from "vue";
+import { latLngToCell, gridDisk } from "h3-js";
 import { Map, DeckGLOverlay } from "~~/registry/map";
 import { Card, CardContent } from "~/components/ui/card";
 import { H3HexagonLayer } from "@deck.gl/geo-layers";
 
-// Sample H3 hexagon data (using hex addresses)
-// In production, you would convert lat/lng to H3 addresses
-const h3Data = [
-  { hex: "85283473fffffff", count: 100 },
-  { hex: "85283471fffffff", count: 200 },
-  { hex: "85283475fffffff", count: 150 },
-  { hex: "85283477fffffff", count: 80 },
-  { hex: "8528347bfffffff", count: 300 },
-  { hex: "85283479fffffff", count: 120 },
-  { hex: "85283463fffffff", count: 180 },
-  { hex: "85283461fffffff", count: 90 },
-];
+// Generate a grid of H3 hexagons over San Francisco (matching the map view
+// below) with deterministic sample counts. In production you would derive H3
+// addresses from your own lat/lng data via `latLngToCell`.
+const SF: [number, number] = [37.7749, -122.4194];
+const centerCell = latLngToCell(SF[0], SF[1], 8);
+const h3Data = gridDisk(centerCell, 4).map((hex, i) => ({
+  hex,
+  // Smooth pseudo-random spread so the elevation/color gradient reads clearly.
+  count: 50 + Math.round(250 * (0.5 + 0.5 * Math.sin(i * 1.3))),
+}));
 
 const coverage = ref(0.8);
 const elevationScale = ref(100);
@@ -81,7 +80,7 @@ const layers = computed(() => [
 
     <!-- Map -->
     <div class="flex-1 min-h-[200px] w-full rounded-lg overflow-hidden border">
-      <Map :center="[-122.4, 37.8]" :zoom="12" :pitch="45" class="h-full">
+      <Map :center="[-122.4194, 37.7749]" :zoom="11.5" :pitch="45" class="h-full">
         <DeckGLOverlay :layers="layers" :interleaved="true" />
       </Map>
     </div>

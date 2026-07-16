@@ -48,7 +48,9 @@ const activeCommand = computed(() => {
 </script>
 
 <template>
-  <div :class="cn('rounded-lg border bg-muted/50', props.class)">
+  <div
+    :class="cn('w-full min-w-0 max-w-full rounded-lg border bg-muted/50', props.class)"
+  >
     <!-- Tabs -->
     <div class="flex border-b border-border/50">
       <button
@@ -73,9 +75,9 @@ const activeCommand = computed(() => {
     </div>
 
     <!-- Code block -->
-    <div class="relative group">
+    <div class="relative group min-w-0 max-w-full">
       <pre
-        class="p-4 text-sm font-mono overflow-x-auto"
+        class="p-4 text-sm font-mono overflow-x-auto max-w-full"
       ><code>{{ activeCommand }}</code></pre>
       <button
         class="absolute top-2 right-2 p-2 rounded-md opacity-0 group-hover:opacity-100 transition-opacity bg-background/80 hover:bg-background border border-border"

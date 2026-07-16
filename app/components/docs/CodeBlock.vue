@@ -50,17 +50,17 @@ watch(
 </script>
 
 <template>
-  <div class="w-full rounded-lg border overflow-hidden">
+  <div class="w-full min-w-0 max-w-full rounded-lg border overflow-hidden">
     <div
       v-if="showCopyButton"
       class="flex items-center justify-end border-b bg-muted/30 px-2 h-8"
     >
       <CopyButton :text="code" />
     </div>
-    <div class="overflow-x-auto w-full">
+    <div class="w-full min-w-0 max-w-full overflow-x-auto">
       <div
         v-if="highlighted"
-        class="p-3 text-[13px] leading-relaxed bg-muted/20 min-w-full [&_pre]:bg-transparent! [&_code]:bg-transparent! [&_pre]:m-0! [&_pre]:p-0! [&_pre]:overflow-x-auto!"
+        class="p-3 text-[13px] leading-relaxed bg-muted/20 w-max min-w-full [&_pre]:bg-transparent! [&_code]:bg-transparent! [&_pre]:m-0! [&_pre]:p-0!"
         v-html="highlighted"
       />
       <div v-else-if="code" class="p-3 text-[13px] leading-relaxed bg-muted/20">

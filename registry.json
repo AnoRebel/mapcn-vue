@@ -8,104 +8,135 @@
       "type": "registry:ui",
       "title": "Map",
       "description": "A MapLibre-powered map component with markers, popups, tooltips, routes, and controls.",
-      "dependencies": ["maplibre-gl", "lucide-vue-next"],
+      "dependencies": [
+        "maplibre-gl",
+        "lucide-vue-next",
+        "@vueuse/core",
+        "@deck.gl/core",
+        "@deck.gl/mapbox",
+        "three"
+      ],
       "registryDependencies": [],
       "files": [
         {
           "path": "registry/map/index.ts",
-          "type": "registry:lib"
+          "type": "registry:lib",
+          "target": "components/ui/map/index.ts"
         },
         {
           "path": "registry/map/Map.vue",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "components/ui/map/Map.vue"
         },
         {
           "path": "registry/map/MapMarker.vue",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "components/ui/map/MapMarker.vue"
         },
         {
           "path": "registry/map/MarkerContent.vue",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "components/ui/map/MarkerContent.vue"
         },
         {
           "path": "registry/map/MarkerPopup.vue",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "components/ui/map/MarkerPopup.vue"
         },
         {
           "path": "registry/map/MarkerTooltip.vue",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "components/ui/map/MarkerTooltip.vue"
         },
         {
           "path": "registry/map/MarkerLabel.vue",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "components/ui/map/MarkerLabel.vue"
         },
         {
           "path": "registry/map/MapPopup.vue",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "components/ui/map/MapPopup.vue"
         },
         {
           "path": "registry/map/MapControls.vue",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "components/ui/map/MapControls.vue"
         },
         {
           "path": "registry/map/MapRoute.vue",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "components/ui/map/MapRoute.vue"
         },
         {
           "path": "registry/map/MapClusterLayer.vue",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "components/ui/map/MapClusterLayer.vue"
         },
         {
           "path": "registry/map/MapGeoJson.vue",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "components/ui/map/MapGeoJson.vue"
         },
         {
           "path": "registry/map/MapImageOverlay.vue",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "components/ui/map/MapImageOverlay.vue"
         },
         {
           "path": "registry/map/DeckGLOverlay.vue",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "components/ui/map/DeckGLOverlay.vue"
         },
         {
           "path": "registry/map/constants.ts",
-          "type": "registry:lib"
+          "type": "registry:lib",
+          "target": "components/ui/map/constants.ts"
         },
         {
           "path": "registry/map/MapStarfield.ts",
-          "type": "registry:lib"
+          "type": "registry:lib",
+          "target": "components/ui/map/MapStarfield.ts"
         },
         {
           "path": "registry/map/composables/useMap.ts",
-          "type": "registry:hook"
+          "type": "registry:hook",
+          "target": "components/ui/map/composables/useMap.ts"
         },
         {
           "path": "registry/map/composables/useMarker.ts",
-          "type": "registry:hook"
+          "type": "registry:hook",
+          "target": "components/ui/map/composables/useMarker.ts"
         },
         {
           "path": "registry/map/composables/useResolvedTheme.ts",
-          "type": "registry:hook"
+          "type": "registry:hook",
+          "target": "components/ui/map/composables/useResolvedTheme.ts"
         },
         {
           "path": "registry/map/composables/useMapRoute.ts",
-          "type": "registry:hook"
+          "type": "registry:hook",
+          "target": "components/ui/map/composables/useMapRoute.ts"
         },
         {
           "path": "registry/map/composables/useMapGeoJson.ts",
-          "type": "registry:hook"
+          "type": "registry:hook",
+          "target": "components/ui/map/composables/useMapGeoJson.ts"
         },
         {
           "path": "registry/map/composables/useMapClusterLayer.ts",
-          "type": "registry:hook"
+          "type": "registry:hook",
+          "target": "components/ui/map/composables/useMapClusterLayer.ts"
         },
         {
           "path": "registry/map/composables/useMapImageOverlay.ts",
-          "type": "registry:hook"
+          "type": "registry:hook",
+          "target": "components/ui/map/composables/useMapImageOverlay.ts"
         },
         {
           "path": "registry/map/composables/useDeckGLOverlay.ts",
-          "type": "registry:hook"
+          "type": "registry:hook",
+          "target": "components/ui/map/composables/useDeckGLOverlay.ts"
         }
       ],
       "css": {
@@ -120,7 +151,11 @@
             "display": "none"
           }
         }
-      }
+      },
+      "devDependencies": [
+        "geojson",
+        "@types/three"
+      ]
     }
   ]
 }
