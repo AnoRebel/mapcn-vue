@@ -1,5 +1,5 @@
 import { ref, computed, watch, onMounted, onUnmounted, useId } from "vue";
-import MapLibreGL from "maplibre-gl";
+import * as MapLibreGL from "maplibre-gl";
 import { useMap } from "./useMap";
 
 export interface UseMapRouteOptions {
@@ -12,7 +12,7 @@ export interface UseMapRouteOptions {
   animated?: boolean;
   animationDuration?: number;
   fitBounds?: boolean;
-  fitBoundsOptions?: maplibregl.FitBoundsOptions;
+  fitBoundsOptions?: MapLibreGL.FitBoundsOptions;
   onClick?: () => void;
   onMouseEnter?: () => void;
   onMouseLeave?: () => void;

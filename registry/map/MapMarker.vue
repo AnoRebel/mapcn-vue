@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, watch, onUnmounted, provide, shallowRef, onMounted } from "vue";
-import MapLibreGL, { type MarkerOptions } from "maplibre-gl";
+import * as MapLibreGL from "maplibre-gl";
+import type { MarkerOptions } from "maplibre-gl";
 import { useMap } from "./composables/useMap";
 import { MARKER_KEY, type MarkerContextValue } from "./constants";
 

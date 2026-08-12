@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, watch, shallowRef } from "vue";
-import MapLibreGL, { type PopupOptions } from "maplibre-gl";
+import * as MapLibreGL from "maplibre-gl";
+import type { PopupOptions } from "maplibre-gl";
 import { X } from "lucide-vue-next";
 import { cn } from "@/lib/utils";
 import { useMarkerContext } from "./composables/useMarker";

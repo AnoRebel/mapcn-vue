@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { FeatureCollection, Feature, Geometry } from "geojson";
+import type { FitBoundsOptions } from "maplibre-gl";
 import {
   useMapGeoJson,
   type GeoJsonLayerStyle,
@@ -14,7 +15,7 @@ const props = withDefaults(
     layerType?: "fill" | "line" | "circle" | "symbol";
     style?: GeoJsonLayerStyle;
     fitBounds?: boolean;
-    fitBoundsOptions?: maplibregl.FitBoundsOptions;
+    fitBoundsOptions?: FitBoundsOptions;
     interactive?: boolean;
   }>(),
   {

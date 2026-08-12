@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { FitBoundsOptions } from "maplibre-gl";
 import { useMapRoute } from "./composables/useMapRoute";
 
 const props = withDefaults(
@@ -12,7 +13,7 @@ const props = withDefaults(
     animated?: boolean;
     animationDuration?: number;
     fitBounds?: boolean;
-    fitBoundsOptions?: maplibregl.FitBoundsOptions;
+    fitBoundsOptions?: FitBoundsOptions;
     onClick?: () => void;
     onMouseEnter?: () => void;
     onMouseLeave?: () => void;

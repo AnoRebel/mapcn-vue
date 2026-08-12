@@ -1,6 +1,6 @@
 import { ref, computed, watch, onMounted, onUnmounted, useId } from "vue";
 import type { FeatureCollection, Feature, Geometry } from "geojson";
-import MapLibreGL from "maplibre-gl";
+import * as MapLibreGL from "maplibre-gl";
 import { useMap } from "./useMap";
 
 export interface GeoJsonLayerStyle {
@@ -20,7 +20,7 @@ export interface UseMapGeoJsonOptions {
   layerType?: "fill" | "line" | "circle" | "symbol";
   style?: GeoJsonLayerStyle;
   fitBounds?: boolean;
-  fitBoundsOptions?: maplibregl.FitBoundsOptions;
+  fitBoundsOptions?: MapLibreGL.FitBoundsOptions;
   interactive?: boolean;
   onClick?: (feature: Feature) => void;
   onMouseEnter?: (feature: Feature) => void;

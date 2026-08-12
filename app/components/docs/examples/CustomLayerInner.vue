@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch, onUnmounted } from "vue";
-import MapLibreGL from "maplibre-gl";
+import * as MapLibreGL from "maplibre-gl";
 import type { MapLayerMouseEvent } from "maplibre-gl";
 import { useMap } from "~~/registry/map";
 import { Button } from "~/components/ui/button";

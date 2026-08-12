@@ -2,7 +2,7 @@
 import { ref, watch, onMounted } from "vue";
 import { MapRoute, MapMarker, MarkerContent, useMap } from "~~/registry/map";
 import { Clock, Route } from "lucide-vue-next";
-import maplibregl from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
 
 const { map, isLoaded } = useMap();
 const selectedRoute = ref(0);
