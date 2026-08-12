@@ -18,7 +18,16 @@ import type {
   StyleSpecification,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+// MapLibre GL v6 is ESM-only and loads its renderer worker as a separate
+// module (`maplibre-gl-worker.mjs`). With a bundler, `import.meta.url` inside
+// the dependency doesn't resolve to the emitted worker chunk, so the worker
+// must be registered explicitly once. Vite turns this `?worker&url` import into
+// a hashed, correctly-served worker URL. Without it the worker 404s (served as
+// index.html) and the map renders its chrome but no tiles — a blank map.
+import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { cn } from "@/lib/utils";
+
+MapLibreGL.setWorkerUrl(maplibreWorkerUrl);
 import { MAP_KEY } from "./constants";
 import { useResolvedTheme } from "./composables/useResolvedTheme";
 
