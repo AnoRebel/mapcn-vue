@@ -1,3 +1,13 @@
+<script setup lang="ts">
+const { buildInfo } = useRuntimeConfig().public;
+// e.g. "v0.1.0 · 471d562" — or with a tag "v0.2.0-3-g471d562".
+const versionLabel = `v${buildInfo.version} · ${buildInfo.describe}`;
+const commitUrl =
+  buildInfo.commit && buildInfo.commit !== "unknown"
+    ? `https://github.com/AnoRebel/mapcn-vue/commit/${buildInfo.commit}`
+    : "https://github.com/AnoRebel/mapcn-vue";
+</script>
+
 <template>
   <footer class="w-full py-6 border-t">
     <div
@@ -71,6 +81,15 @@
           class="hover:text-foreground transition-colors"
         >
           GitHub
+        </a>
+        <a
+          :href="commitUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-xs text-muted-foreground/70 hover:text-foreground transition-colors"
+          :title="`Built ${buildInfo.builtAt}`"
+        >
+          {{ versionLabel }}
         </a>
       </div>
     </div>
