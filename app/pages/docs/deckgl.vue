@@ -104,6 +104,29 @@ const layers = [
         component integrates deck.gl with our Map component for high-performance
         visualization.
       </p>
+      <DocsNote class="mt-4">
+        <strong>Known compatibility issue:</strong> MapLibre GL JS v6 removed
+        the internal <DocsCode>map.transform</DocsCode> property that deck.gl's
+        <DocsCode>MapboxOverlay</DocsCode> relies on, so some deck.gl overlays
+        may fail to render (console:
+        <DocsCode>t.transform is undefined</DocsCode>) until deck.gl publishes a
+        v6-compatible release. Tracking upstream in deck.gl issues
+        <DocsLink
+          href="https://github.com/visgl/deck.gl/issues/10501"
+          external
+          >#10501</DocsLink
+        >,
+        <DocsLink
+          href="https://github.com/visgl/deck.gl/issues/10502"
+          external
+          >#10502</DocsLink
+        >, and
+        <DocsLink
+          href="https://github.com/visgl/deck.gl/issues/10503"
+          external
+          >#10503</DocsLink
+        >.
+      </DocsNote>
     </DocsSection>
 
     <DocsSection id="installation" title="Installation">

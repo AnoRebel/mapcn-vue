@@ -3,6 +3,16 @@ import { MapboxOverlay } from "@deck.gl/mapbox";
 import type { Layer } from "@deck.gl/core";
 import { useMap } from "./useMap";
 
+// KNOWN UPSTREAM ISSUE (deck.gl + MapLibre GL JS v6):
+// MapLibre v6 removed the internal `map.transform` property (Map now composes
+// Camera instead of extending it). deck.gl's MapboxOverlay (@deck.gl/mapbox
+// <= 9.3.10) still reads `map.transform.*` to sync the viewport, so on v6 it
+// can throw "t.transform is undefined" and some overlays fail to render.
+// There is no deck.gl release with v6 support yet — the try/catch below keeps
+// the base map working when the overlay setup throws. Remove the guards once a
+// v6-compatible deck.gl ships.
+// Tracking: https://github.com/visgl/deck.gl/issues/10501 (+ #10502, #10503).
+
 export interface UseDeckGLOverlayOptions {
   layers: Layer[];
   interleaved?: boolean;
