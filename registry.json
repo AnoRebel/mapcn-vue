@@ -13,7 +13,7 @@
         "lucide-vue-next",
         "@vueuse/core",
         "@deck.gl/core",
-        "@deck.gl/mapbox",
+        "@deck.gl/maplibre",
         "three"
       ],
       "registryDependencies": [],

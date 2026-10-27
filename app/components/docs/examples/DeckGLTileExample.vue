@@ -3,6 +3,7 @@ import { ref, computed, markRaw } from "vue";
 import { Map, DeckGLOverlay } from "~~/registry/map";
 import { Card, CardContent } from "~/components/ui/card";
 import { TileLayer } from "@deck.gl/geo-layers";
+import { BitmapLayer } from "@deck.gl/layers";
 
 const opacity = ref(1);
 const _showLabels = ref(true);
@@ -23,9 +24,9 @@ const layers = computed(() => [
           east: number;
           north: number;
         };
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        return new (props.constructor as any)({
-          ...props,
+        return new BitmapLayer(props, {
+          data: undefined,
+          image: props.data,
           bounds: [west, south, east, north],
           opacity: opacity.value,
         });

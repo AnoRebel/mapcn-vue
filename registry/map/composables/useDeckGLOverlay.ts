@@ -1,17 +1,7 @@
-import { ref, watch, onMounted, onUnmounted } from "vue";
-import { MapboxOverlay } from "@deck.gl/mapbox";
+import { ref, shallowRef, watch, onMounted, onUnmounted } from "vue";
+import { MapLibreOverlay } from "@deck.gl/maplibre";
 import type { Layer } from "@deck.gl/core";
 import { useMap } from "./useMap";
-
-// KNOWN UPSTREAM ISSUE (deck.gl + MapLibre GL JS v6):
-// MapLibre v6 removed the internal `map.transform` property (Map now composes
-// Camera instead of extending it). deck.gl's MapboxOverlay (@deck.gl/mapbox
-// <= 9.3.10) still reads `map.transform.*` to sync the viewport, so on v6 it
-// can throw "t.transform is undefined" and some overlays fail to render.
-// There is no deck.gl release with v6 support yet — the try/catch below keeps
-// the base map working when the overlay setup throws. Remove the guards once a
-// v6-compatible deck.gl ships.
-// Tracking: https://github.com/visgl/deck.gl/issues/10501 (+ #10502, #10503).
 
 export interface UseDeckGLOverlayOptions {
   layers: Layer[];
@@ -20,7 +10,9 @@ export interface UseDeckGLOverlayOptions {
 
 export function useDeckGLOverlay(props: UseDeckGLOverlayOptions) {
   const { map, isLoaded, isStyleLoaded } = useMap();
-  const overlayRef = ref<MapboxOverlay | null>(null);
+  // shallowRef: deep-proxying the overlay would hand deck a reactive proxy of the
+  // map, splitting its per-map layer-group registry between proxy and raw map.
+  const overlayRef = shallowRef<MapLibreOverlay | null>(null);
   const isSetup = ref(false);
 
   const interleaved = () => props.interleaved ?? true;
@@ -29,11 +21,11 @@ export function useDeckGLOverlay(props: UseDeckGLOverlayOptions) {
     if (!map.value || isSetup.value) return;
 
     try {
-      // Create overlay with empty layers first — MapboxOverlay needs a
+      // Create overlay with empty layers first — MapLibreOverlay needs a
       // render frame to sync the map viewport. Without a valid viewport,
       // aggregation layers (Heatmap, Hexagon, etc.) can't build their
       // textures, causing "viewport is null" errors and broken rendering.
-      const overlay = new MapboxOverlay({
+      const overlay = new MapLibreOverlay({
         interleaved: interleaved(),
         layers: [],
         useDevicePixels: true,
@@ -55,7 +47,7 @@ export function useDeckGLOverlay(props: UseDeckGLOverlayOptions) {
       setTimeout(() => {
         if (isSetup.value || !map.value) return;
         try {
-          const overlay = new MapboxOverlay({
+          const overlay = new MapLibreOverlay({
             interleaved: interleaved(),
             layers: [],
             useDevicePixels: true,

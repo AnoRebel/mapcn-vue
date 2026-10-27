@@ -46,6 +46,8 @@ const buildInfo = {
 export default defineNuxtConfig({
   compatibilityDate: "2026-01-06",
   future: { compatibilityVersion: 5 },
+  // nuxt-umami's server endpoint still imports from #imports
+  experimental: { nitroAutoImports: true },
 
   modules: [
     "@nuxtjs/color-mode",
@@ -56,6 +58,9 @@ export default defineNuxtConfig({
     "nuxt-umami",
     "@nuxtjs/seo",
   ],
+
+  // Only .vue files are components; shadcn-vue index.ts barrels would collide
+  components: [{ path: "~/components", extensions: [".vue"] }],
 
   css: ["~/assets/css/main.css"],
 

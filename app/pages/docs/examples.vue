@@ -78,7 +78,7 @@ const catalog: Record<string, ExampleGroup> = {
   deckglCore: {
     title: "deck.gl Core Layers",
     description: "High-performance WebGL visualization layers",
-    deps: "bun add deck.gl @deck.gl/mapbox @deck.gl/layers",
+    deps: "bun add deck.gl @deck.gl/maplibre @deck.gl/layers",
     items: [
       {
         name: "Scatterplot",

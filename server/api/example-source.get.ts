@@ -1,5 +1,11 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import {
+  createError,
+  defineEventHandler,
+  getQuery,
+  isNuxtError,
+} from "nuxt/server";
 
 export default defineEventHandler((event) => {
   const query = getQuery(event);
@@ -7,14 +13,14 @@ export default defineEventHandler((event) => {
 
   if (!filename) {
     throw createError({
-      statusCode: 400,
-      statusMessage: "Filename is required",
+      status: 400,
+      statusText: "Filename is required",
     });
   }
 
-  // Security: only allow .vue files
-  if (!filename.endsWith(".vue")) {
-    throw createError({ statusCode: 400, statusMessage: "Invalid file type" });
+  // Security: only allow bare .vue filenames (no path traversal)
+  if (!filename.endsWith(".vue") || /[\\/]/.test(filename)) {
+    throw createError({ status: 400, statusText: "Invalid file type" });
   }
 
   try {
@@ -35,12 +41,12 @@ export default defineEventHandler((event) => {
       }
     }
 
-    throw createError({ statusCode: 404, statusMessage: "File not found" });
+    throw createError({ status: 404, statusText: "File not found" });
   } catch (error) {
-    if (error instanceof Error && "statusCode" in error) throw error;
+    if (isNuxtError(error)) throw error;
     throw createError({
-      statusCode: 500,
-      statusMessage: "Failed to read file",
+      status: 500,
+      statusText: "Failed to read file",
     });
   }
 });

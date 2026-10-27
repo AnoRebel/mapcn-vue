@@ -1,3 +1,5 @@
+import { defineEventHandler, useRuntimeConfig } from "nuxt/server";
+
 /**
  * Build/version endpoint so anyone can tell which build is live.
  *

@@ -26,10 +26,10 @@ import "maplibre-gl/dist/maplibre-gl.css";
 // index.html) and the map renders its chrome but no tiles — a blank map.
 import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { cn } from "@/lib/utils";
-
-MapLibreGL.setWorkerUrl(maplibreWorkerUrl);
 import { MAP_KEY } from "./constants";
 import { useResolvedTheme } from "./composables/useResolvedTheme";
+
+MapLibreGL.setWorkerUrl(maplibreWorkerUrl);
 
 export interface MapViewport {
   center: [number, number];
@@ -177,7 +177,7 @@ onMounted(() => {
     attributionControl: {
       compact: true,
     },
-    preserveDrawingBuffer: true,
+    canvasContextAttributes: { preserveDrawingBuffer: true },
     ...maplibreOptions,
     // Viewport prop overrides direct props (for controlled mode)
     ...props.viewport,
@@ -207,33 +207,13 @@ onMounted(() => {
     props.onViewportChange?.(getViewport(map));
   };
 
-  // Handle WebGL context loss
-  const handleContextLost = (e: Event) => {
-    console.warn("WebGL context lost, attempting to restore...");
-    e.preventDefault();
-  };
-
-  const handleContextRestored = () => {
-    console.log("WebGL context restored");
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    map.setStyle(map.getStyle() as any);
-  };
-
   map.on("load", loadHandler);
   map.on("styledata", styleDataHandler);
   map.on("move", handleMove);
   map.on("render", renderHandler);
 
-  const canvas = map.getCanvas();
-  canvas.addEventListener(
-    "webglcontextlost",
-    handleContextLost as EventListener,
-  );
-  canvas.addEventListener(
-    "webglcontextrestored",
-    handleContextRestored as EventListener,
-  );
-
+  // MapLibre v6 restores lost WebGL contexts itself (style snapshot +
+  // rebuild); custom layers such as deck.gl re-add on the next styledata.
   mapInstance.value = map;
 
   // ResizeObserver for responsive map sizing
@@ -247,8 +227,6 @@ onMounted(() => {
   onUnmounted(() => {
     resizeObserver.disconnect();
     clearStyleTimeout();
-    canvas.removeEventListener("webglcontextlost", handleContextLost);
-    canvas.removeEventListener("webglcontextrestored", handleContextRestored);
     map.off("load", loadHandler);
     map.off("styledata", styleDataHandler);
     map.off("move", handleMove);

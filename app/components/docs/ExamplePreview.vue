@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, provide } from "vue";
+import { ref, computed, onMounted, provide, useTemplateRef } from "vue";
+import { useElementVisibility } from "@vueuse/core";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "~/components/ui/tabs";
 import CodeBlock from "./CodeBlock.vue";
 import CopyButton from "./CopyButton.vue";
@@ -14,6 +15,11 @@ const props = defineProps<{
 }>();
 
 const activeTab = ref("preview");
+
+// Mount the example only while it is near the viewport. Docs pages hold many
+// maps and browsers cap live WebGL contexts (~16), evicting the oldest.
+const previewEl = useTemplateRef<HTMLElement>("previewEl");
+const inView = useElementVisibility(previewEl, { rootMargin: "300px" });
 const fetchedCode = ref("");
 const controlsVisible = ref(true);
 
@@ -25,7 +31,7 @@ if (props.sourceFile) {
   onMounted(async () => {
     try {
       const data = await $fetch<string>(`/api/example-source`, {
-        params: { filename: props.sourceFile },
+        query: { filename: props.sourceFile },
       });
       fetchedCode.value = data;
     } catch {
@@ -79,12 +85,14 @@ const displayCode = computed(() => fetchedCode.value || props.code || "");
       <!-- Preview Content -->
       <TabsContent value="preview" class="mt-0" force-mount>
         <div
+          ref="previewEl"
           v-show="activeTab === 'preview'"
           :class="height || 'h-[400px]'"
           class="relative bg-background overflow-hidden"
         >
           <ClientOnly>
             <div
+              v-if="inView"
               class="h-full"
               :class="controlsVisible ? '' : 'preview-controls-hidden'"
             >

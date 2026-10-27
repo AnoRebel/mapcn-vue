@@ -30,7 +30,7 @@ const layers = computed(() => [
       image:
         "https://raw.githubusercontent.com/visgl/deck.gl-data/master/website/sf-districts.png",
       opacity: opacity.value,
-      transparentColor: transparentColor.value ? [0, 0, 0, 0] : undefined,
+      ...(transparentColor.value && { transparentColor: [0, 0, 0, 0] }),
       tintColor: [255, 255, 255],
     }),
   ),

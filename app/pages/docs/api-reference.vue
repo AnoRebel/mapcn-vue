@@ -829,7 +829,7 @@ map.addLayer(
         Integrates
         <DocsLink href="https://deck.gl" external>deck.gl</DocsLink>
         layers with the MapLibre map using the
-        <DocsCode>@deck.gl/mapbox</DocsCode> overlay. Supports interleaved
+        <DocsCode>@deck.gl/maplibre</DocsCode> overlay. Supports interleaved
         rendering where deck.gl layers render between MapLibre layers for proper
         depth ordering.
       </p>

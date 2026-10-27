@@ -4,10 +4,10 @@ import { Map, DeckGLOverlay } from "~~/registry/map";
 import { Card, CardContent } from "~/components/ui/card";
 import { ContourLayer } from "@deck.gl/aggregation-layers";
 
-// Elevation data points
+// Elevation data points, densest at the center so contours form rings
 const elevationData = Array.from({ length: 1000 }, (_, i) => {
   const angle = (i / 1000) * Math.PI * 2;
-  const radius = 0.05 + Math.random() * 0.05;
+  const radius = Math.random() * 0.012;
   return {
     position: [
       -74.006 + Math.cos(angle) * radius,
